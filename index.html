@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Northwind Studio dashboard demo - a responsive frontend dashboard for managing clients and projects.">
+  <title>Northwind Studio | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-inner">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <i class="bi bi-compass"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Northwind</span>
+            <span class="brand-sub">Studio</span>
+          </div>
+          <button class="btn-icon sidebar-close d-lg-none" id="sidebarClose" type="button" aria-label="Close menu">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <p class="sidebar-section-label">WORKSPACE</p>
+        <nav class="sidebar-nav" aria-label="Main menu">
+          <button class="nav-item-btn active" data-page="dashboard" data-page-title="Dashboard" data-page-desc="Overview of your studio's clients, projects, and recent activity.">
+            <i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item-btn" data-page="customers" data-page-title="Customers" data-page-desc="Manage client relationships and contact details.">
+            <i class="bi bi-people-fill" aria-hidden="true"></i>
+            <span>Customers</span>
+          </button>
+          <button class="nav-item-btn" data-page="projects" data-page-title="Projects" data-page-desc="Track active projects, timelines, and deliverables.">
+            <i class="bi bi-kanban-fill" aria-hidden="true"></i>
+            <span>Projects</span>
+          </button>
+          <button class="nav-item-btn" data-page="reports" data-page-title="Reports" data-page-desc="Review performance summaries and business insights.">
+            <i class="bi bi-bar-chart-line-fill" aria-hidden="true"></i>
+            <span>Reports</span>
+          </button>
+          <button class="nav-item-btn" data-page="settings" data-page-title="Settings" data-page-desc="Configure workspace preferences and notifications.">
+            <i class="bi bi-gear-fill" aria-hidden="true"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="demo-badge">
+            <i class="bi bi-info-circle" aria-hidden="true"></i>
+            <div>
+              <strong>Demo mode</strong>
+              <span>Sample data only. Changes reset on refresh.</span>
+            </div>
+          </div>
+          <div class="sidebar-user">
+            <div class="avatar" aria-hidden="true">AR</div>
+            <div class="sidebar-user-meta">
+              <span class="sidebar-user-name">Alex Rivera</span>
+              <span class="sidebar-user-role">Studio Manager</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon d-lg-none" id="sidebarOpen" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="page-heading">
+            <p class="page-eyebrow">Northwind Studio</p>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-desc" id="pageDesc">Overview of your studio's clients, projects, and recent activity.</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <label class="visually-hidden" for="globalSearch">Search projects</label>
+            <i class="bi bi-search topbar-search-icon" aria-hidden="true"></i>
+            <input type="search" id="globalSearch" class="form-control topbar-search-input" placeholder="Search projects..." autocomplete="off">
+          </div>
+          <div class="topbar-date d-none d-md-flex" aria-label="Current period">
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
+            <span>Dec 21, 2026</span>
+          </div>
+          <button class="btn-icon notification-btn" type="button" id="notificationBtn" aria-label="View notifications">
+            <i class="bi bi-bell" aria-hidden="true"></i>
+            <span class="notification-dot" aria-hidden="true"></span>
+          </button>
+          <div class="topbar-profile">
+            <div class="avatar avatar-sm" aria-hidden="true">AR</div>
+            <div class="topbar-profile-meta d-none d-sm-block">
+              <span class="topbar-profile-name">Alex Rivera</span>
+              <span class="topbar-profile-role">Studio Manager</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Notification toast area -->
+      <div class="toast-area" id="toastArea" aria-live="polite" aria-atomic="true"></div>
+
+      <main class="main-content" id="mainContent">
+        <!-- DASHBOARD PAGE -->
+        <div class="page-panel" id="page-dashboard">
+
+          <!-- KPI Cards -->
+          <section class="section-block" aria-labelledby="kpi-heading">
+            <div class="section-header section-header-row">
+              <div>
+                <p class="section-eyebrow">Key metrics</p>
+                <h2 class="section-title" id="kpi-heading">Business overview</h2>
+              </div>
+              <span class="section-meta-pill"><i class="bi bi-clock" aria-hidden="true"></i> Sample data</span>
+            </div>
+            <div class="row g-3 g-xl-4">
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-card-top">
+                    <div class="kpi-icon kpi-icon-teal">
+                      <i class="bi bi-people" aria-hidden="true"></i>
+                    </div>
+                    <span class="kpi-badge kpi-badge-up" id="kpiClientsBadge">+3 this month</span>
+                  </div>
+                  <p class="kpi-label">Active clients</p>
+                  <p class="kpi-value" id="kpiClients">24</p>
+                  <p class="kpi-note">Across 6 industries</p>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-card-top">
+                    <div class="kpi-icon kpi-icon-blue">
+                      <i class="bi bi-folder2-open" aria-hidden="true"></i>
+                    </div>
+                    <span class="kpi-badge kpi-badge-neutral" id="kpiProjectsBadge">8 in progress</span>
+                  </div>
+                  <p class="kpi-label">Open projects</p>
+                  <p class="kpi-value" id="kpiProjects">12</p>
+                  <p class="kpi-note">4 due this week</p>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-card-top">
+                    <div class="kpi-icon kpi-icon-amber">
+                      <i class="bi bi-currency-dollar" aria-hidden="true"></i>
+                    </div>
+                    <span class="kpi-badge kpi-badge-up" id="kpiRevenueBadge">+12%</span>
+                  </div>
+                  <p class="kpi-label">Revenue (Dec)</p>
+                  <p class="kpi-value" id="kpiRevenue">$18,400</p>
+                  <p class="kpi-note">Sample monthly figure</p>
+                </div>
+              </div>
+              <div class="col-12 col-sm-6 col-xl-3">
+                <div class="kpi-card">
+                  <div class="kpi-card-top">
+                    <div class="kpi-icon kpi-icon-rose">
+                      <i class="bi bi-check2-square" aria-hidden="true"></i>
+                    </div>
+                    <span class="kpi-badge kpi-badge-warn" id="kpiTasksBadge">5 due soon</span>
+                  </div>
+                  <p class="kpi-label">Tasks due</p>
+                  <p class="kpi-value" id="kpiTasks">9</p>
+                  <p class="kpi-note">2 high priority</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main grid: Table + Form -->
+          <div class="row g-3 g-xl-4 section-block">
+            <!-- Projects table -->
+            <div class="col-12 col-xxl-8">
+              <section class="panel-card h-100" aria-labelledby="projects-heading">
+                <div class="panel-card-header">
+                  <div>
+                    <p class="section-eyebrow">Project pipeline</p>
+                    <h2 class="section-title" id="projects-heading">Recent projects</h2>
+                    <p class="panel-subtitle">Track progress, status, and upcoming deadlines.</p>
+                  </div>
+                  <div class="panel-header-actions">
+                    <label class="visually-hidden" for="statusFilter">Filter by status</label>
+                    <select class="form-select form-select-sm filter-select" id="statusFilter">
+                      <option value="all">All statuses</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Review">Review</option>
+                      <option value="Planning">Planning</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="table-responsive table-wrap">
+                  <table class="table dashboard-table align-middle" id="projectsTable">
+                    <thead>
+                      <tr>
+                        <th scope="col">Project</th>
+                        <th scope="col">Client</th>
+                        <th scope="col">Due date</th>
+                        <th scope="col">Value</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="projectsTableBody">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                  <div class="table-empty" id="tableEmpty" hidden>
+                    <div class="table-empty-icon"><i class="bi bi-search" aria-hidden="true"></i></div>
+                    <p class="table-empty-title">No projects found</p>
+                    <p class="table-empty-text">Try a different search term or status filter.</p>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="clearFiltersBtn">Clear filters</button>
+                  </div>
+                </div>
+                <div class="panel-card-footer">
+                  <p class="table-count" id="tableCount">Showing 0 projects</p>
+                  <p class="table-footnote">Demo records for display purposes only.</p>
+                </div>
+              </section>
+            </div>
+            <!-- Add Customer Form -->
+            <div class="col-12 col-xxl-4">
+              <section class="panel-card h-100" aria-labelledby="add-customer-heading">
+                <div class="panel-card-header">
+                  <div>
+                    <p class="section-eyebrow">Quick action</p>
+                    <h2 class="section-title" id="add-customer-heading">Add a customer</h2>
+                    <p class="panel-subtitle">Create a new client record for this demo session.</p>
+                  </div>
+                </div>
+                <div class="panel-card-body">
+                  <form id="customerForm" novalidate>
+                    <div class="mb-3">
+                      <label for="customerName" class="form-label">Full name <span class="req" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="customerName" name="customerName" placeholder="e.g. Jordan Lee" autocomplete="name" required aria-required="true" aria-describedby="customerNameError">
+                      <div class="field-error" id="customerNameError" role="status" aria-live="polite"></div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="customerEmail" class="form-label">Email address <span class="req" aria-hidden="true">*</span></label>
+                      <input type="email" class="form-control" id="customerEmail" name="customerEmail" placeholder="jordan@example.com" autocomplete="email" required aria-required="true" aria-describedby="customerEmailError">
+                      <div class="field-error" id="customerEmailError" role="status" aria-live="polite"></div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="customerCompany" class="form-label">Company <span class="req" aria-hidden="true">*</span></label>
+                      <input type="text" class="form-control" id="customerCompany" name="customerCompany" placeholder="Company name" autocomplete="organization" required aria-required="true" aria-describedby="customerCompanyError">
+                      <div class="field-error" id="customerCompanyError" role="status" aria-live="polite"></div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="customerService" class="form-label">Service interest</label>
+                      <select class="form-select" id="customerService" name="customerService">
+                        <option value="Brand Identity">Brand Identity</option>
+                        <option value="Web Design">Web Design</option>
+                        <option value="Marketing Strategy">Marketing Strategy</option>
+                        <option value="SEO &amp; Content">SEO &amp; Content</option>
+                      </select>
+                    </div>
+                    <div class="mb-4">
+                      <label for="customerNotes" class="form-label">Notes <span class="optional">(optional)</span></label>
+                      <textarea class="form-control" id="customerNotes" name="customerNotes" rows="3" placeholder="A short note about this client..." maxlength="180"></textarea>
+                      <div class="field-hint"><span id="notesCount">0</span>/180</div>
+                    </div>
+                    <div class="d-grid gap-2">
+                      <button type="submit" class="btn btn-primary btn-brand">
+                        <i class="bi bi-person-plus" aria-hidden="true"></i>
+                        <span>Add customer</span>
+                      </button>
+                      <button type="reset" class="btn btn-outline-secondary btn-soft" id="customerFormReset">Clear form</button>
+                    </div>
+                    <p class="form-footnote"><i class="bi bi-lock" aria-hidden="true"></i> Stored in memory for this demo session only.</p>
+                  </form>
+                  <div class="form-success" id="formSuccess" role="status" aria-live="polite" aria-hidden="true">
+                    <div class="form-success-icon"><i class="bi bi-check-circle-fill" aria-hidden="true"></i></div>
+                    <h3 class="form-success-title">Customer added</h3>
+                    <p class="form-success-text" id="formSuccessText">The new customer was added to the list below.</p>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="addAnotherBtn">Add another</button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Bottom row: Recent customers + Activity -->
+          <div class="row g-3 g-xl-4 section-block">
+            <div class="col-12 col-xl-7">
+              <section class="panel-card h-100" aria-labelledby="customers-heading">
+                <div class="panel-card-header">
+                  <div>
+                    <p class="section-eyebrow">Client list</p>
+                    <h2 class="section-title" id="customers-heading">Recent customers</h2>
+                    <p class="panel-subtitle">Newly added customers appear at the top.</p>
+                  </div>
+                  <span class="count-pill" id="customerCountPill">0 customers</span>
+                </div>
+                <div class="table-responsive table-wrap">
+                  <table class="table dashboard-table align-middle">
+                    <thead>
+                      <tr>
+                        <th scope="col">Customer</th>
+                        <th scope="col">Company</th>
+                        <th scope="col">Service</th>
+                        <th scope="col">Added</th>
+                      </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                  <div class="table-empty" id="customersEmpty" hidden>
+                    <div class="table-empty-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+                    <p class="table-empty-title">No customers yet</p>
+                    <p class="table-empty-text">Add a customer using the form to see it here.</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-12 col-xl-5">
+              <section class="panel-card h-100" aria-labelledby="activity-heading">
+                <div class="panel-card-header">
+                  <div>
+                    <p class="section-eyebrow">Activity</p>
+                    <h2 class="section-title" id="activity-heading">Recent activity</h2>
+                    <p class="panel-subtitle">A snapshot of recent workspace updates.</p>
+                  </div>
+                </div>
+                <div class="panel-card-body panel-card-body-flush">
+                  <ul class="activity-list" id="activityList">
+                    <!-- Rendered by JS -->
+                  </ul>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Project summary / progress -->
+          <section class="section-block" aria-labelledby="progress-heading">
+            <div class="panel-card">
+              <div class="panel-card-header">
+                <div>
+                  <p class="section-eyebrow">Workload</p>
+                  <h2 class="section-title" id="progress-heading">Project progress overview</h2>
+                  <p class="panel-subtitle">A quick view of completion across active engagements.</p>
+                </div>
+              </div>
+              <div class="panel-card-body">
+                <div class="row g-4" id="progressList">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- PLACEHOLDER PAGES (Customers, Projects, Reports, Settings) -->
+        <div class="page-panel" id="page-customers" hidden>
+          <section class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <p class="section-eyebrow">Module preview</p>
+                <h2 class="section-title">Customers</h2>
+                <p class="panel-subtitle">This section is shown as a navigation demo in this frontend prototype.</p>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <div class="placeholder-page">
+                <div class="placeholder-icon"><i class="bi bi-people" aria-hidden="true"></i></div>
+                <h3 class="placeholder-title">Customer management view</h3>
+                <p class="placeholder-text">In a full project, this page would include customer profiles, contact history, and account details. For this demo, you can add and view recent customers directly on the Dashboard.</p>
+                <button type="button" class="btn btn-primary btn-brand go-dashboard-btn" data-target="dashboard">
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Dashboard
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="page-panel" id="page-projects" hidden>
+          <section class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <p class="section-eyebrow">Module preview</p>
+                <h2 class="section-title">Projects</h2>
+                <p class="panel-subtitle">This section is shown as a navigation demo in this frontend prototype.</p>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <div class="placeholder-page">
+                <div class="placeholder-icon"><i class="bi bi-kanban" aria-hidden="true"></i></div>
+                <h3 class="placeholder-title">Project management view</h3>
+                <p class="placeholder-text">A full version would include detailed project boards, timelines, and task assignments. In this demo, the Dashboard includes a live project table with search, filtering, and status actions.</p>
+                <button type="button" class="btn btn-primary btn-brand go-dashboard-btn" data-target="dashboard">
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Dashboard
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="page-panel" id="page-reports" hidden>
+          <section class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <p class="section-eyebrow">Module preview</p>
+                <h2 class="section-title">Reports</h2>
+                <p class="panel-subtitle">This section is shown as a navigation demo in this frontend prototype.</p>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <div class="placeholder-page">
+                <div class="placeholder-icon"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div>
+                <h3 class="placeholder-title">Reports &amp; insights view</h3>
+                <p class="placeholder-text">A full version would provide downloadable reports, deeper analytics, and custom date ranges. This demo focuses on the core dashboard layout and front-end interactions.</p>
+                <button type="button" class="btn btn-primary btn-brand go-dashboard-btn" data-target="dashboard">
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Dashboard
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="page-panel" id="page-settings" hidden>
+          <section class="panel-card">
+            <div class="panel-card-header">
+              <div>
+                <p class="section-eyebrow">Module preview</p>
+                <h2 class="section-title">Settings</h2>
+                <p class="panel-subtitle">This section is shown as a navigation demo in this frontend prototype.</p>
+              </div>
+            </div>
+            <div class="panel-card-body">
+              <div class="placeholder-page">
+                <div class="placeholder-icon"><i class="bi bi-gear" aria-hidden="true"></i></div>
+                <h3 class="placeholder-title">Workspace settings view</h3>
+                <p class="placeholder-text">A full version would include team management, notification preferences, and billing settings. These features require backend support and are outside the scope of this frontend demo.</p>
+                <button type="button" class="btn btn-primary btn-brand go-dashboard-btn" data-target="dashboard">
+                  <i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Dashboard
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <p>&copy; 2026 Northwind Studio. Frontend dashboard demonstration.</p>
+        <p class="app-footer-note">Sample data for portfolio/demo purposes only. No backend or real data storage.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Project Details Modal -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-custom">
+        <div class="modal-header">
+          <div>
+            <p class="section-eyebrow mb-1">Project details</p>
+            <h2 class="modal-title fs-5" id="projectModalLabel">Project</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="project-detail-grid">
+            <div class="project-detail-item">
+              <span class="project-detail-label">Client</span>
+              <span class="project-detail-value" id="modalClient"></span>
+            </div>
+            <div class="project-detail-item">
+              <span class="project-detail-label">Due date</span>
+              <span class="project-detail-value" id="modalDue"></span>
+            </div>
+            <div class="project-detail-item">
+              <span class="project-detail-label">Project value</span>
+              <span class="project-detail-value" id="modalValue"></span>
+            </div>
+            <div class="project-detail-item">
+              <span class="project-detail-label">Status</span>
+              <span class="project-detail-value" id="modalStatus"></span>
+            </div>
+          </div>
+          <div class="project-detail-notes">
+            <span class="project-detail-label">Summary</span>
+            <p class="project-detail-note-text" id="modalNotes"></p>
+          </div>
+          <p class="modal-demo-note"><i class="bi bi-info-circle" aria-hidden="true"></i> This is a demo preview. No real project record is opened.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary btn-brand" id="modalAdvanceBtn">Advance status</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
